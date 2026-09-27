@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { PLANS } from "@/lib/config";
 import { PricingCard } from "./pricing-card";
-import { PricingCarousel } from "./pricing-carousel";
 import { Countdown } from "./countdown";
 import { ShieldIcon, ZapIcon, HeadsetIcon } from "./icons";
 import { Reveal } from "./reveal";
@@ -35,13 +34,7 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <PricingCarousel>
-          {PLANS.map((plan) => (
-            <PricingCard key={plan.id} plan={plan} />
-          ))}
-        </PricingCarousel>
-
-        <div className="mt-16 hidden gap-7 lg:grid lg:grid-cols-3">
+        <div data-pricing-grid className="mt-10 grid gap-7 lg:mt-16 lg:grid-cols-3">
           {PLANS.map((plan, i) => (
             <Reveal key={plan.id} className="h-full" delay={100 + i * 120}>
               <PricingCard plan={plan} />

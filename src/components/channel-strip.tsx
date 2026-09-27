@@ -10,7 +10,11 @@ const CHANNELS = [
 
 function LogoGroup({ hidden = false }: { hidden?: boolean }) {
   return (
-    <div className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4" aria-hidden={hidden || undefined}>
+    <div
+      data-marquee-group
+      className="flex w-max shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
+      aria-hidden={hidden || undefined}
+    >
       {CHANNELS.map((channel) => (
         <div
           key={channel.name}
@@ -37,11 +41,12 @@ export function ChannelStrip() {
       aria-label="Chaînes sportives disponibles"
       className="relative z-10 overflow-hidden border-y border-white/10 bg-black/25 py-3.5 backdrop-blur-sm sm:py-4"
     >
-      <div className="group relative overflow-hidden">
+      <div data-marquee="channels" className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink/90 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink/90 to-transparent" />
         <div
-          className="flex w-max animate-marquee will-change-transform group-hover:[animation-play-state:paused]"
+          data-marquee-track
+          className="seamless-marquee-track"
           style={{ animationDuration: "26s" }}
         >
           <LogoGroup />

@@ -37,8 +37,6 @@
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 4s ease-in-out infinite;
-  --animate-marquee: marquee 28s linear infinite;
-  --animate-marquee-reverse: marquee-reverse 28s linear infinite;
 }
 
 @keyframes float {
@@ -51,14 +49,19 @@
   50% { opacity: 1; }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@keyframes seamless-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
-@keyframes marquee-reverse {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+.seamless-marquee-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  flex-wrap: nowrap;
+  animation: seamless-marquee 28s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 @keyframes fade-up {

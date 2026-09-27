@@ -10,6 +10,38 @@ const PLATFORMS = [
   { name: "Apple TV", src: "/assets/platforms/hulu.avif" },
 ];
 
+function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div
+      data-marquee-group
+      className="flex w-max shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4"
+      aria-hidden={hidden || undefined}
+    >
+      {PLATFORMS.map((platform) => (
+        <article
+          key={platform.name}
+          className="group relative aspect-[3/4.2] w-[10.5rem] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_22px_45px_-28px_rgba(47,111,237,0.72)] transition duration-300 hover:-translate-y-1.5 hover:border-primary-light/40 sm:w-48 lg:w-[12.5rem]"
+        >
+          <Image
+            src={platform.src}
+            alt={hidden ? "" : platform.name}
+            fill
+            sizes="(max-width: 640px) 168px, (max-width: 1024px) 192px, 200px"
+            loading="eager"
+            unoptimized
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pt-12 pb-3">
+            <h3 className="text-[13px] font-semibold text-white/90">
+              {platform.name}
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function ContentShowcase() {
   return (
     <section
@@ -35,29 +67,20 @@ export function ContentShowcase() {
           </p>
         </Reveal>
 
-        <Reveal
-          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6"
-          delay={100}
-        >
-          {PLATFORMS.map((platform) => (
-            <article
-              key={platform.name}
-              className="group relative aspect-[3/4.2] overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_22px_45px_-28px_rgba(47,111,237,0.72)] transition duration-300 hover:-translate-y-1.5 hover:border-primary-light/40"
+        <Reveal className="mt-12 overflow-hidden" delay={100}>
+          <div
+            data-marquee="platforms"
+            className="overflow-hidden"
+          >
+            <div
+              data-marquee-track
+              className="seamless-marquee-track"
+              style={{ animationDuration: "36s" }}
             >
-              <Image
-                src={platform.src}
-                alt={platform.name}
-                fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pt-12 pb-3">
-                <h3 className="text-[13px] font-semibold text-white/90">
-                  {platform.name}
-                </h3>
-              </div>
-            </article>
-          ))}
+              <PlatformGroup />
+              <PlatformGroup hidden />
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>
