@@ -3,6 +3,56 @@ import { TESTIMONIALS } from "@/lib/config";
 import { StarIcon } from "./icons";
 import { Reveal } from "./reveal";
 
+function ReviewGroup({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div
+      data-marquee-group
+      className="flex w-max shrink-0 gap-5 pr-5"
+      aria-hidden={hidden || undefined}
+    >
+      {TESTIMONIALS.map((testimonial) => (
+        <article
+          key={testimonial.name}
+          className="card-glass group flex w-[82vw] shrink-0 flex-col overflow-hidden rounded-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/35 sm:w-[70vw] md:w-[calc((100vw-5.25rem)/2)] xl:w-[17.3125rem]"
+        >
+          <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+            <Image
+              src={testimonial.photo}
+              alt={hidden ? "" : testimonial.photoAlt}
+              fill
+              sizes="(max-width: 639px) 82vw, (max-width: 767px) 70vw, (max-width: 1279px) 50vw, 278px"
+              loading="eager"
+              className="object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur-md">
+              Avis vérifié
+            </span>
+          </div>
+
+          <div className="flex flex-1 flex-col p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-[15px] font-semibold text-white">{testimonial.name}</h3>
+                <p className="mt-0.5 text-[12px] text-white/40">{testimonial.role}</p>
+              </div>
+              <div className="flex shrink-0 items-center gap-0.5 text-amber" aria-label="5 étoiles sur 5">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <StarIcon key={index} className="h-3.5 w-3.5" />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-5 flex-1 text-[14px] leading-relaxed text-white/65">
+              &ldquo;{testimonial.text}&rdquo;
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function Testimonials() {
   return (
     <section id="testimonials" className="relative overflow-hidden bg-ink-soft py-20 md:py-28">
@@ -20,48 +70,17 @@ export function Testimonials() {
           </p>
         </Reveal>
 
-        <Reveal
-          className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4"
-          delay={100}
-        >
-          {TESTIMONIALS.map((testimonial) => (
-            <article
-              key={testimonial.name}
-              className="card-glass group flex min-w-[82vw] snap-center flex-col overflow-hidden rounded-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/35 sm:min-w-[70vw] md:min-w-0"
+        <Reveal className="mt-12 overflow-hidden" delay={100}>
+          <div data-marquee="reviews" className="overflow-hidden">
+            <div
+              data-marquee-track
+              className="seamless-marquee-track"
+              style={{ animationDuration: "42s" }}
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
-                <Image
-                  src={testimonial.photo}
-                  alt={testimonial.photoAlt}
-                  fill
-                  sizes="(max-width: 767px) 82vw, (max-width: 1279px) 50vw, 25vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur-md">
-                  Avis vérifié
-                </span>
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[15px] font-semibold text-white">{testimonial.name}</h3>
-                    <p className="mt-0.5 text-[12px] text-white/40">{testimonial.role}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-0.5 text-amber" aria-label="5 étoiles sur 5">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <StarIcon key={index} className="h-3.5 w-3.5" />
-                    ))}
-                  </div>
-                </div>
-
-                <p className="mt-5 flex-1 text-[14px] leading-relaxed text-white/65">
-                  &ldquo;{testimonial.text}&rdquo;
-                </p>
-              </div>
-            </article>
-          ))}
+              <ReviewGroup />
+              <ReviewGroup hidden />
+            </div>
+          </div>
         </Reveal>
 
         <Reveal className="mx-auto mt-10 flex max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.035] px-6 py-4 text-center" delay={180}>

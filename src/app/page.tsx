@@ -2,9 +2,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Pricing } from "@/components/pricing";
 import { ContentShowcase } from "@/components/content-showcase";
-import { Features } from "@/components/features";
 import { Devices } from "@/components/devices";
-import { HowItWorks } from "@/components/how-it-works";
 import { Testimonials } from "@/components/testimonials";
 import { Faq } from "@/components/faq";
 import { CtaBanner } from "@/components/cta-banner";
@@ -19,9 +17,7 @@ export default function Home() {
         <Hero />
         <Pricing />
         <ContentShowcase />
-        <Features />
         <Devices />
-        <HowItWorks />
         <Testimonials />
         <Faq />
         <CtaBanner />
