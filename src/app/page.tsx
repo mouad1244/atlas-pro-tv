@@ -1,6 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
-import { ChannelStrip } from "@/components/channel-strip";
 import { Pricing } from "@/components/pricing";
 import { ContentShowcase } from "@/components/content-showcase";
 import { Features } from "@/components/features";
@@ -18,7 +17,6 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <ChannelStrip />
         <Pricing />
         <ContentShowcase />
         <Features />

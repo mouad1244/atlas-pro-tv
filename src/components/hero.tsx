@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { waLink } from "@/lib/config";
 import { PlayIcon, StarIcon } from "./icons";
+import { ChannelStrip } from "./channel-strip";
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-ink pt-28 pb-16 md:pt-36 md:pb-24">
+    <section id="home" className="relative overflow-hidden bg-ink pt-[4.5rem] pb-16 md:pb-24">
       <Image
         src="/assets/hero-bg-mobile.jpg"
         alt=""
@@ -26,7 +27,9 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-radial-glow animate-glow" />
       <div className="pointer-events-none absolute inset-0 grain-noise" />
 
-      <div className="container-page relative flex flex-col items-center text-center">
+      <ChannelStrip />
+
+      <div className="container-page relative mt-12 flex flex-col items-center text-center md:mt-14">
         <div
           className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-[13px] font-medium text-white/80 backdrop-blur"
         >
@@ -34,24 +37,24 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan" />
           </span>
-          Activation rapide · support 7j/7
+          🚀 Obtenez votre code instantanément !
         </div>
 
         <h1
-          className="animate-fade-up mt-6 max-w-4xl text-[2.55rem] leading-[1.07] font-semibold tracking-tight text-white sm:text-6xl"
+          className="animate-fade-up mt-6 max-w-5xl text-[2.45rem] leading-[1.06] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
           style={{ animationDelay: "90ms" }}
         >
-          <span className="text-gradient">Atlas Pro TV</span>
+          Abonnement ATLAS PRO ONTV{" "}
           <br />
-          toute la TV, le sport et la VOD
+          <span className="text-amber">N°#1</span> en France
         </h1>
 
         <p
           className="animate-fade-up mt-5 max-w-2xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           style={{ animationDelay: "180ms" }}
         >
-          Plus de 18 000 chaînes et 40 000 films &amp; séries en HD/4K, sur
-          Smart TV, mobile, tablette et ordinateur.
+          Atlas Pro ONTV | Obtenez le code de l&apos;application Atlas Pro ONTV
+          et profitez d&apos;une expérience IPTV sur tous vos écrans.
         </p>
 
         <div

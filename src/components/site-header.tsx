@@ -32,11 +32,14 @@ export function SiteHeader() {
       <div className="container-page flex h-18 items-center justify-between py-3.5">
         <a href="#home" className="flex items-center gap-2.5 shrink-0">
           <Image
-            src="/assets/logo.png"
+            src="/assets/logo-ontv.png"
             alt={SITE.name}
-            width={381}
-            height={199}
-            className="h-8 w-auto object-contain md:h-9"
+            width={2172}
+            height={724}
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            className="h-9 w-auto object-contain md:h-11"
           />
         </a>
 
