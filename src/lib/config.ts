@@ -11,9 +11,8 @@ export function waLink(message: string) {
 }
 
 export const NAV_LINKS = [
-  { label: "Accueil", href: "#home" },
   { label: "Tarifs", href: "#pricing" },
-  { label: "Fonctionnalités", href: "#features" },
+  { label: "Contenus", href: "#contents" },
   { label: "Appareils", href: "#devices" },
   { label: "Avis", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },

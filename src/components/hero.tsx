@@ -1,19 +1,10 @@
 import Image from "next/image";
 import { waLink } from "@/lib/config";
-import { PlayIcon, StarIcon, ZapIcon } from "./icons";
-import { Countdown } from "./countdown";
-import { DEVICE_ITEMS, Marquee } from "./marquee";
-import { StatCounter } from "./stat-counter";
-
-const STATS = [
-  { value: 18000, suffix: "+", label: "chaînes en direct" },
-  { value: 40000, suffix: "+", label: "films & séries VOD" },
-  { value: 15000, suffix: "+", label: "clients satisfaits" },
-];
+import { PlayIcon, StarIcon } from "./icons";
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-ink pt-20 pb-20 md:pt-24 md:pb-28">
+    <section id="home" className="relative overflow-hidden bg-ink pt-28 pb-16 md:pt-36 md:pb-24">
       <Image
         src="/assets/hero-bg-mobile.jpg"
         alt=""
@@ -35,11 +26,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-radial-glow animate-glow" />
       <div className="pointer-events-none absolute inset-0 grain-noise" />
 
-      <div className="relative">
-        <Marquee items={DEVICE_ITEMS} />
-      </div>
-
-      <div className="container-page relative mt-14 flex flex-col items-center text-center md:mt-20">
+      <div className="container-page relative flex flex-col items-center text-center">
         <div
           className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-[13px] font-medium text-white/80 backdrop-blur"
         >
@@ -47,34 +34,33 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan" />
           </span>
-          Offre de lancement — places limitées
+          Activation rapide · support 7j/7
         </div>
 
         <h1
-          className="animate-fade-up mt-6 max-w-3xl text-[2.6rem] leading-[1.08] font-semibold tracking-tight text-white sm:text-6xl"
+          className="animate-fade-up mt-6 max-w-4xl text-[2.55rem] leading-[1.07] font-semibold tracking-tight text-white sm:text-6xl"
           style={{ animationDelay: "90ms" }}
         >
-          Abonnement <span className="text-gradient">Atlas Pro TV</span>
+          <span className="text-gradient">Atlas Pro TV</span>
           <br />
-          N°1 en France
+          toute la TV, le sport et la VOD
         </h1>
 
         <p
-          className="animate-fade-up mt-6 max-w-xl text-[17px] leading-relaxed text-white/60"
+          className="animate-fade-up mt-5 max-w-2xl text-[16px] leading-relaxed text-white/65 sm:text-[17px]"
           style={{ animationDelay: "180ms" }}
         >
-          Plus de 18 000 chaînes en direct et 40 000 films &amp; séries en
-          HD/4K, sur tous vos écrans. Activation en quelques minutes, sans
-          engagement, avec un support francophone disponible 7j/7.
+          Plus de 18 000 chaînes et 40 000 films &amp; séries en HD/4K, sur
+          Smart TV, mobile, tablette et ordinateur.
         </p>
 
         <div
-          className="animate-fade-up mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+          className="animate-fade-up mt-8 flex w-full max-w-md flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
           style={{ animationDelay: "270ms" }}
         >
           <a
             href="#pricing"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-light via-primary to-primary-dark px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-12px_rgba(47,111,237,0.65)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-light via-primary to-primary-dark px-8 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-12px_rgba(47,111,237,0.65)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             Voir les forfaits
           </a>
@@ -88,17 +74,8 @@ export function Hero() {
         </div>
 
         <div
-          className="animate-fade-up mt-7 inline-flex items-center gap-2.5 rounded-full border border-amber/25 bg-amber/10 px-4 py-2 text-[13px] font-medium text-amber"
+          className="animate-fade-up mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
           style={{ animationDelay: "360ms" }}
-        >
-          <ZapIcon className="h-3.5 w-3.5" />
-          Offre se termine dans
-          <Countdown className="flex items-center font-semibold text-white" />
-        </div>
-
-        <div
-          className="animate-fade-up mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
-          style={{ animationDelay: "450ms" }}
         >
           <div className="flex -space-x-2.5">
             {["MK", "SB", "AL", "JD"].map((initials) => (
@@ -117,24 +94,8 @@ export function Hero() {
               ))}
               <span className="ml-1.5 font-semibold text-white">4,8/5</span>
             </div>
-            <p className="mt-0.5">+15 000 clients satisfaits en France & Europe</p>
+            <p className="mt-0.5">+15 000 clients satisfaits</p>
           </div>
-        </div>
-
-        <div
-          className="animate-fade-up mt-14 grid w-full max-w-2xl grid-cols-3 gap-4 border-t border-white/10 pt-10"
-          style={{ animationDelay: "540ms" }}
-        >
-          {STATS.map((stat) => (
-            <div key={stat.label} className="transition-transform duration-300 hover:-translate-y-0.5">
-              <p className="text-2xl font-semibold tabular-nums text-white sm:text-3xl">
-                <StatCounter value={stat.value} suffix={stat.suffix} />
-              </p>
-              <p className="mt-1 text-[12.5px] text-white/50 sm:text-[13px]">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
