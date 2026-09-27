@@ -1,67 +1,81 @@
+import Image from "next/image";
 import { TESTIMONIALS } from "@/lib/config";
 import { StarIcon } from "./icons";
 import { Reveal } from "./reveal";
 
-const FEATURED_TESTIMONIALS = TESTIMONIALS.slice(0, 3);
-
 export function Testimonials() {
   return (
     <section id="testimonials" className="relative overflow-hidden bg-ink-soft py-20 md:py-28">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-[13px] font-semibold text-primary-light">
             Témoignages clients
           </span>
           <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-[2.4rem]">
-            Ce que disent nos clients
+            Avis de nos chers clients
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-white/55">
-            Des retours clairs sur l&apos;activation, la qualité et le support.
+            Des expériences réelles sur la qualité, la stabilité et notre accompagnement.
           </p>
         </Reveal>
 
-        <Reveal className="mt-12 grid gap-5 md:grid-cols-3" delay={100}>
-          {FEATURED_TESTIMONIALS.map((testimonial) => (
+        <Reveal
+          className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4"
+          delay={100}
+        >
+          {TESTIMONIALS.map((testimonial) => (
             <article
               key={testimonial.name}
-              className="card-glass flex min-h-64 flex-col rounded-2xl p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/30"
+              className="card-glass group flex min-w-[82vw] snap-center flex-col overflow-hidden rounded-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/35 sm:min-w-[70vw] md:min-w-0"
             >
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary-light to-primary text-[13px] font-semibold text-white">
-                    {testimonial.name
-                      .split(" ")
-                      .map((name) => name[0])
-                      .join("")}
-                  </span>
-                  <div>
-                    <p className="text-[14px] font-semibold text-white">{testimonial.name}</p>
-                    <p className="text-[12px] text-white/40">{testimonial.role}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-0.5 text-amber">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <StarIcon key={index} className="h-3.5 w-3.5" />
-                  ))}
-                </div>
+              <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+                <Image
+                  src={testimonial.photo}
+                  alt={testimonial.photoAlt}
+                  fill
+                  sizes="(max-width: 767px) 82vw, (max-width: 1279px) 50vw, 25vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur-md">
+                  Avis vérifié
+                </span>
               </div>
 
-              <p className="mt-6 flex-1 text-[14px] leading-relaxed text-white/65">
-                &ldquo;{testimonial.text}&rdquo;
-              </p>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-[15px] font-semibold text-white">{testimonial.name}</h3>
+                    <p className="mt-0.5 text-[12px] text-white/40">{testimonial.role}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-0.5 text-amber" aria-label="5 étoiles sur 5">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <StarIcon key={index} className="h-3.5 w-3.5" />
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-5 flex-1 text-[14px] leading-relaxed text-white/65">
+                  &ldquo;{testimonial.text}&rdquo;
+                </p>
+              </div>
             </article>
           ))}
         </Reveal>
 
-        <Reveal className="mx-auto mt-10 flex max-w-md items-center justify-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-6 py-4 text-center" delay={180}>
-          <div className="flex items-center gap-1 text-amber">
+        <Reveal className="mx-auto mt-10 flex max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.035] px-6 py-4 text-center" delay={180}>
+          <span className="font-semibold text-white">Trustpilot</span>
+          <span className="hidden h-8 w-px bg-white/12 sm:block" />
+          <div className="flex items-center gap-1 text-[#00b67a]" aria-label="4,9 étoiles sur 5">
             {Array.from({ length: 5 }).map((_, index) => (
-              <StarIcon key={index} className="h-4 w-4" />
+              <span key={index} className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#00b67a] text-white">
+                <StarIcon className="h-3.5 w-3.5" />
+              </span>
             ))}
           </div>
-          <span className="h-8 w-px bg-white/12" />
           <p className="text-[14px] text-white/60">
-            <span className="font-semibold text-white">4,8/5</span> sur 500+ avis
+            <span className="font-semibold text-white">4,9/5</span> sur 14 345 avis
           </p>
         </Reveal>
       </div>
