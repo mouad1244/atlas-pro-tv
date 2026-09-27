@@ -9,10 +9,11 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-2.5">
               <Image
-                src="/assets/logo.png"
+                src="/assets/logo-ontv.png"
                 alt={SITE.name}
-                width={381}
-                height={199}
+                width={2172}
+                height={724}
+                unoptimized
                 className="h-8 w-auto object-contain md:h-9"
               />
             </div>

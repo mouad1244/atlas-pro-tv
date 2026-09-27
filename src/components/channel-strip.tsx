@@ -8,6 +8,8 @@ const CHANNELS = [
   { name: "Ligue 1", src: "/assets/channels/ligue-1.avif" },
 ];
 
+const CHANNEL_REPEAT_COUNT = 5;
+
 function LogoGroup({ hidden = false }: { hidden?: boolean }) {
   return (
     <div
@@ -15,22 +17,30 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
       className="flex w-max shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
       aria-hidden={hidden || undefined}
     >
-      {CHANNELS.map((channel) => (
-        <div
-          key={channel.name}
-          className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black/25 p-1.5 shadow-[0_14px_32px_-18px_rgba(111,164,255,0.75)] sm:h-[4.5rem] sm:w-28"
-        >
-          <Image
-            src={channel.src}
-            alt={hidden ? "" : channel.name}
-            width={126}
-            height={82}
-            loading="eager"
-            unoptimized
-            className="h-full w-full rounded-lg object-cover"
-          />
-        </div>
-      ))}
+      {Array.from({ length: CHANNEL_REPEAT_COUNT }).map((_, repeatIndex) =>
+        CHANNELS.map((channel) => {
+          const isDuplicate = hidden || repeatIndex > 0;
+
+          return (
+            <div
+              key={`${repeatIndex}-${channel.name}`}
+              data-marquee-cycle={repeatIndex}
+              aria-hidden={isDuplicate || undefined}
+              className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black/25 p-1.5 shadow-[0_14px_32px_-18px_rgba(111,164,255,0.75)] sm:h-[4.5rem] sm:w-28"
+            >
+              <Image
+                src={channel.src}
+                alt={isDuplicate ? "" : channel.name}
+                width={126}
+                height={82}
+                loading="eager"
+                unoptimized
+                className="h-full w-full rounded-lg object-cover"
+              />
+            </div>
+          );
+        }),
+      )}
     </div>
   );
 }
@@ -47,7 +57,7 @@ export function ChannelStrip() {
         <div
           data-marquee-track
           className="seamless-marquee-track"
-          style={{ animationDuration: "26s" }}
+          style={{ animationDuration: "130s" }}
         >
           <LogoGroup />
           <LogoGroup hidden />

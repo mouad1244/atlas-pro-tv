@@ -10,6 +10,8 @@ const PLATFORMS = [
   { name: "Apple TV", src: "/assets/platforms/hulu.avif" },
 ];
 
+const PLATFORM_REPEAT_COUNT = 3;
+
 function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
   return (
     <div
@@ -17,27 +19,35 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
       className="flex w-max shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4"
       aria-hidden={hidden || undefined}
     >
-      {PLATFORMS.map((platform) => (
-        <article
-          key={platform.name}
-          className="group relative aspect-[3/4.2] w-[10.5rem] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_22px_45px_-28px_rgba(47,111,237,0.72)] transition duration-300 hover:-translate-y-1.5 hover:border-primary-light/40 sm:w-48 lg:w-[12.5rem]"
-        >
-          <Image
-            src={platform.src}
-            alt={hidden ? "" : platform.name}
-            fill
-            sizes="(max-width: 640px) 168px, (max-width: 1024px) 192px, 200px"
-            loading="eager"
-            unoptimized
-            className="object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pt-12 pb-3">
-            <h3 className="text-[13px] font-semibold text-white/90">
-              {platform.name}
-            </h3>
-          </div>
-        </article>
-      ))}
+      {Array.from({ length: PLATFORM_REPEAT_COUNT }).map((_, repeatIndex) =>
+        PLATFORMS.map((platform) => {
+          const isDuplicate = hidden || repeatIndex > 0;
+
+          return (
+            <article
+              key={`${repeatIndex}-${platform.name}`}
+              data-marquee-cycle={repeatIndex}
+              aria-hidden={isDuplicate || undefined}
+              className="group relative aspect-[3/4.2] w-[10.5rem] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_22px_45px_-28px_rgba(47,111,237,0.72)] transition duration-300 hover:-translate-y-1.5 hover:border-primary-light/40 sm:w-48 lg:w-[12.5rem]"
+            >
+              <Image
+                src={platform.src}
+                alt={isDuplicate ? "" : platform.name}
+                fill
+                sizes="(max-width: 640px) 168px, (max-width: 1024px) 192px, 200px"
+                loading="eager"
+                unoptimized
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pt-12 pb-3">
+                <h3 className="text-[13px] font-semibold text-white/90">
+                  {platform.name}
+                </h3>
+              </div>
+            </article>
+          );
+        }),
+      )}
     </div>
   );
 }
@@ -75,7 +85,7 @@ export function ContentShowcase() {
             <div
               data-marquee-track
               className="seamless-marquee-track"
-              style={{ animationDuration: "36s" }}
+              style={{ animationDuration: "108s" }}
             >
               <PlatformGroup />
               <PlatformGroup hidden />
