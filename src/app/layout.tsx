@@ -32,11 +32,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${jakarta.variable} h-full antialiased`}>
+    <html
+      lang="fr"
+      className={`${jakarta.variable} h-full antialiased`}
+      data-reset-initial-scroll="true"
+    >
       <body className="min-h-full flex flex-col bg-ink text-white selection:bg-primary">
         <Script id="reset-initial-scroll" strategy="beforeInteractive">
-          {`document.documentElement.dataset.resetInitialScroll = "true";
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          {`if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 scrollTo(0, 0);`}
         </Script>

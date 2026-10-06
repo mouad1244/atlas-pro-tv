@@ -3,6 +3,7 @@ import { Hero } from "@/components/hero";
 import { Pricing } from "@/components/pricing";
 import { ContentShowcase } from "@/components/content-showcase";
 import { Devices } from "@/components/devices";
+import { AppDownloads } from "@/components/app-downloads";
 import { Testimonials } from "@/components/testimonials";
 import { Faq } from "@/components/faq";
 import { CtaBanner } from "@/components/cta-banner";
@@ -18,6 +19,7 @@ export default function Home() {
         <Pricing />
         <ContentShowcase />
         <Devices />
+        <AppDownloads />
         <Testimonials />
         <Faq />
         <CtaBanner />

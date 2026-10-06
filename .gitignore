@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+/.tmp-apk-icons/
+/.vercel-global/
+/.tmp-edge-profile/
 
 # debug
 npm-debug.log*
