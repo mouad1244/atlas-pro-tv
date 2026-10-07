@@ -14,6 +14,7 @@ export const NAV_LINKS = [
   { label: "Tarifs", href: "#pricing" },
   { label: "Contenus", href: "#contents" },
   { label: "Appareils", href: "#devices" },
+  { label: "Applications", href: "#applications" },
   { label: "Avis", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
 ];
