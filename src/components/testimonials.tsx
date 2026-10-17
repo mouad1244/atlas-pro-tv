@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { TESTIMONIALS } from "@/lib/config";
-import { StarIcon } from "./icons";
 import { Reveal } from "./reveal";
 
 const REVIEW_REPEAT_COUNT = 3;
@@ -20,6 +19,7 @@ function ReviewGroup({ hidden = false }: { hidden?: boolean }) {
             <article
               key={`${repeatIndex}-${testimonial.name}`}
               data-marquee-cycle={repeatIndex}
+              data-nosnippet={isDuplicate ? "" : undefined}
               aria-hidden={isDuplicate || undefined}
               className="card-glass group flex w-[82vw] shrink-0 flex-col overflow-hidden rounded-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/35 sm:w-[70vw] md:w-[calc((100vw-5.25rem)/2)] xl:w-[17.3125rem]"
             >
@@ -29,26 +29,27 @@ function ReviewGroup({ hidden = false }: { hidden?: boolean }) {
                   alt={isDuplicate ? "" : testimonial.photoAlt}
                   fill
                   sizes="(max-width: 639px) 82vw, (max-width: 767px) 70vw, (max-width: 1279px) 50vw, 278px"
-                  loading="eager"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur-md">
-                  Avis vérifié
+                  Retour client
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-[15px] font-semibold text-white">{testimonial.name}</h3>
+                    {isDuplicate ? (
+                      <p className="text-[15px] font-semibold text-white">{testimonial.name}</p>
+                    ) : (
+                      <h3 className="text-[15px] font-semibold text-white">{testimonial.name}</h3>
+                    )}
                     <p className="mt-0.5 text-[12px] text-white/40">{testimonial.role}</p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-0.5 text-amber" aria-label="5 étoiles sur 5">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <StarIcon key={index} className="h-3.5 w-3.5" />
-                    ))}
-                  </div>
+                  <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10.5px] font-semibold text-primary-light">
+                    Client
+                  </span>
                 </div>
 
                 <p className="mt-5 flex-1 text-[14px] leading-relaxed text-white/65">
@@ -94,18 +95,9 @@ export function Testimonials() {
         </Reveal>
 
         <Reveal className="mx-auto mt-10 flex max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.035] px-6 py-4 text-center" delay={180}>
-          <span className="font-semibold text-white">Trustpilot</span>
+          <span className="font-semibold text-white">Retours clients</span>
           <span className="hidden h-8 w-px bg-white/12 sm:block" />
-          <div className="flex items-center gap-1 text-[#00b67a]" aria-label="4,9 étoiles sur 5">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <span key={index} className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#00b67a] text-white">
-                <StarIcon className="h-3.5 w-3.5" />
-              </span>
-            ))}
-          </div>
-          <p className="text-[14px] text-white/60">
-            <span className="font-semibold text-white">4,9/5</span> sur 14 345 avis
-          </p>
+          <p className="text-[14px] text-white/60">Expériences partagées avec notre support</p>
         </Reveal>
       </div>
     </section>

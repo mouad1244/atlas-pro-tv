@@ -61,6 +61,10 @@ export function PricingCard({ plan }: { plan: Plan }) {
         href={waLink(
           `Bonjour, je souhaite souscrire à l'offre ${plan.name} (${plan.screens}, ${plan.duration}) à ${plan.price}€.`
         )}
+        data-analytics-event="begin_checkout"
+        data-plan-id={plan.id}
+        data-plan-name={plan.name}
+        data-plan-price={plan.price.replace(",", ".")}
         className="mt-7 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary-light via-primary to-primary-dark px-6 py-3.5 text-[13.5px] font-bold uppercase tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(47,111,237,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-8px_rgba(47,111,237,0.8)] active:scale-[0.98] active:translate-y-0"
       >
         Profitez de l&apos;offre

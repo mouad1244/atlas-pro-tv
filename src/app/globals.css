@@ -3,6 +3,7 @@
 :root {
   --background: #05070d;
   --foreground: #eef1f8;
+  --font-jakarta: "Segoe UI", Inter, Avenir, Helvetica, Arial, sans-serif;
 
   /* Brand — midnight navy base with electric blue + subtle violet/cyan accents */
   --color-ink: #05070d;
@@ -123,6 +124,18 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+}
+
+.hero-background {
+  background-image: url("/assets/hero-bg-mobile.webp");
+  background-position: top center;
+  background-size: cover;
+}
+
+@media (min-width: 768px) {
+  .hero-background {
+    background-image: url("/assets/hero-bg.webp");
+  }
 }
 
 html {

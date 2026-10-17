@@ -2,12 +2,12 @@ import Image from "next/image";
 import { Reveal } from "./reveal";
 
 const PLATFORMS = [
-  { name: "Netflix", src: "/assets/platforms/apple-tv.avif" },
-  { name: "HBO Max", src: "/assets/platforms/netflix.avif" },
-  { name: "Prime Video", src: "/assets/platforms/hbo-max.avif" },
-  { name: "Disney+", src: "/assets/platforms/prime-video.avif" },
-  { name: "Hulu", src: "/assets/platforms/disney-plus.avif" },
-  { name: "Apple TV", src: "/assets/platforms/hulu.avif" },
+  { name: "Netflix", src: "/assets/platforms/netflix.avif" },
+  { name: "HBO Max", src: "/assets/platforms/hbo-max.avif" },
+  { name: "Prime Video", src: "/assets/platforms/prime-video.avif" },
+  { name: "Disney+", src: "/assets/platforms/disney-plus.avif" },
+  { name: "Hulu", src: "/assets/platforms/hulu.avif" },
+  { name: "Apple TV", src: "/assets/platforms/apple-tv.avif" },
 ];
 
 const PLATFORM_REPEAT_COUNT = 3;
@@ -27,6 +27,7 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
             <article
               key={`${repeatIndex}-${platform.name}`}
               data-marquee-cycle={repeatIndex}
+              data-nosnippet={isDuplicate ? "" : undefined}
               aria-hidden={isDuplicate || undefined}
               className="group relative aspect-[3/4.2] w-[10.5rem] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_22px_45px_-28px_rgba(47,111,237,0.72)] transition duration-300 hover:-translate-y-1.5 hover:border-primary-light/40 sm:w-48 lg:w-[12.5rem]"
             >
@@ -35,14 +36,14 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
                 alt={isDuplicate ? "" : platform.name}
                 fill
                 sizes="(max-width: 640px) 168px, (max-width: 1024px) 192px, 200px"
-                loading="eager"
-                unoptimized
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pt-12 pb-3">
-                <h3 className="text-[13px] font-semibold text-white/90">
-                  {platform.name}
-                </h3>
+                {isDuplicate ? (
+                  <p className="text-[13px] font-semibold text-white/90">{platform.name}</p>
+                ) : (
+                  <h3 className="text-[13px] font-semibold text-white/90">{platform.name}</h3>
+                )}
               </div>
             </article>
           );

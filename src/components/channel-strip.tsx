@@ -25,6 +25,7 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
             <div
               key={`${repeatIndex}-${channel.name}`}
               data-marquee-cycle={repeatIndex}
+              data-nosnippet={isDuplicate ? "" : undefined}
               aria-hidden={isDuplicate || undefined}
               className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black/25 p-1.5 shadow-[0_14px_32px_-18px_rgba(111,164,255,0.75)] sm:h-[4.5rem] sm:w-28"
             >
@@ -33,7 +34,6 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
                 alt={isDuplicate ? "" : channel.name}
                 width={126}
                 height={82}
-                loading="eager"
                 unoptimized
                 className="h-full w-full rounded-lg object-cover"
               />

@@ -1,27 +1,12 @@
-import Image from "next/image";
+import Link from "next/link";
 import { waLink } from "@/lib/config";
-import { PlayIcon, StarIcon } from "./icons";
+import { PlayIcon } from "./icons";
 import { ChannelStrip } from "./channel-strip";
 
 export function Hero() {
   return (
     <section id="home" className="relative overflow-hidden bg-ink pt-[4.5rem] pb-16 md:pb-24">
-      <Image
-        src="/assets/hero-bg-mobile.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-top opacity-95 md:hidden"
-      />
-      <Image
-        src="/assets/hero-bg.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="hidden object-cover object-top opacity-95 md:block"
-      />
+      <div className="hero-background pointer-events-none absolute inset-0 opacity-95" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-primary-dark/40 mix-blend-multiply" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/65 to-ink" />
       <div className="pointer-events-none absolute inset-0 bg-radial-glow animate-glow" />
@@ -46,7 +31,7 @@ export function Hero() {
         >
           Abonnement ATLAS PRO ONTV{" "}
           <br />
-          <span className="text-amber">N°#1</span> en France
+          <span className="text-amber">pour tous vos écrans</span> en France
         </h1>
 
         <p
@@ -61,12 +46,12 @@ export function Hero() {
           className="animate-fade-up mt-8 flex w-full max-w-md flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
           style={{ animationDelay: "270ms" }}
         >
-          <a
-            href="#pricing"
+          <Link
+            href="/#pricing"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-light via-primary to-primary-dark px-8 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-12px_rgba(47,111,237,0.65)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             Voir les forfaits
-          </a>
+          </Link>
           <a
             href={waLink("Bonjour, je souhaite tester Atlas Pro TV gratuitement.")}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
@@ -76,30 +61,17 @@ export function Hero() {
           </a>
         </div>
 
-        <div
-          className="animate-fade-up mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
+        <ul
+          className="animate-fade-up mt-9 flex flex-wrap items-center justify-center gap-2 text-[12.5px] font-medium text-white/70"
           style={{ animationDelay: "360ms" }}
+          aria-label="Avantages du service"
         >
-          <div className="flex -space-x-2.5">
-            {["MK", "SB", "AL", "JD"].map((initials) => (
-              <span
-                key={initials}
-                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-gradient-to-br from-primary-light to-primary text-[11px] font-semibold text-white"
-              >
-                {initials}
-              </span>
-            ))}
-          </div>
-          <div className="text-left text-[13.5px] text-white/60">
-            <div className="flex items-center gap-1 text-amber">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <StarIcon key={i} className="h-3.5 w-3.5" />
-              ))}
-              <span className="ml-1.5 font-semibold text-white">4,8/5</span>
-            </div>
-            <p className="mt-0.5">+15 000 clients satisfaits</p>
-          </div>
-        </div>
+          {["Essai 24h", "Activation guidée", "Support francophone 7j/7"].map((item) => (
+            <li key={item} className="rounded-full border border-white/12 bg-white/5 px-4 py-2 backdrop-blur">
+              <span className="mr-2 text-cyan" aria-hidden="true">✓</span>{item}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

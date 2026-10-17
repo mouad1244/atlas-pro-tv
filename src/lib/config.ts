@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Atlas Pro TV",
   tagline: "IPTV Premium France",
-  domain: "atlasprotv.fr",
-  // TODO: remplacez par votre vrai numéro WhatsApp (format international, sans "+" ni espaces)
+  domain: "www.atlaspro-tv.online",
+  url: "https://www.atlaspro-tv.online",
   whatsappNumber: "212645703926",
 };
 
@@ -11,12 +11,13 @@ export function waLink(message: string) {
 }
 
 export const NAV_LINKS = [
-  { label: "Tarifs", href: "#pricing" },
-  { label: "Contenus", href: "#contents" },
-  { label: "Appareils", href: "#devices" },
-  { label: "Applications", href: "#applications" },
-  { label: "Avis", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Tarifs", href: "/#pricing" },
+  { label: "Contenus", href: "/#contents" },
+  { label: "Appareils", href: "/#devices" },
+  { label: "Applications", href: "/#applications" },
+  { label: "Avis", href: "/#testimonials" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export type Plan = {

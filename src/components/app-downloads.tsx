@@ -8,6 +8,8 @@ const ANDROID_APPS = [
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLASPRO-9X.apk",
     icon: "/assets/apps/atlas-pro-9x.webp",
     recommended: true,
+    size: "51,2 Mo",
+    sha256: "D97F07D2E3783C8C87AEA82A35FE22D6452A48DC6DE2F1C85FC9C57AF571C1F6",
   },
   {
     name: "Atlas Pro IBO",
@@ -15,14 +17,18 @@ const ANDROID_APPS = [
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLASPRO-IBO.apk",
     icon: "/assets/apps/atlas-pro-ibo.png",
     recommended: false,
+    size: "34,0 Mo",
+    sha256: "832E8A6F6ADE3E19F0BC0F7DA828B5F778DE87EF72802EC9DD4E697E87DD180A",
   },
   {
     name: "Atlas Pro APK V4",
     code: "2274149",
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLASPRO-V4.apk",
-    icon: "/assets/logo-ontv.png",
+    icon: "/assets/logo-ontv.webp",
     recommended: false,
     brandedIcon: true,
+    size: "126,6 Mo",
+    sha256: "95A248CA0EA02B9F8F9DDBD8304075C8F9713185DE126B6824126CE9A2B81366",
   },
 ] as const;
 
@@ -30,14 +36,20 @@ const DESKTOP_APPS = [
   {
     name: "Atlas Pro Windows",
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLASPRO-Windows.exe",
+    size: "124,2 Mo",
+    sha256: "3507A123106096569FD9E52CFFD77B5B540FEBC2709EC47A842AA027F4C2B34E",
   },
   {
     name: "Atlas Pro MacOS",
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLAS-PRO-Mac-OS.dmg",
+    size: "72,7 Mo",
+    sha256: "A8C8143CA27EB9E1CA5CBB1775E85E2C6D9AE99A2EC86172DBE2B1A5C2E6BE29",
   },
   {
     name: "Atlas Pro Linux",
     href: "https://oub64vu7p5kxllyr.public.blob.vercel-storage.com/ATLAS-PRO-Linux.deb",
+    size: "52,9 Mo",
+    sha256: "BB22A3B884C0F40287DE43A60218C01681783619391D0B0596FCA6A03CA10187",
   },
 ] as const;
 
@@ -104,7 +116,6 @@ export function AppDownloads() {
                   alt={`Icône ${app.name}`}
                   width={512}
                   height={512}
-                  unoptimized
                   className={
                     "brandedIcon" in app && app.brandedIcon
                       ? "h-auto w-full object-contain"
@@ -118,6 +129,14 @@ export function AppDownloads() {
               <code className="mt-2 rounded-lg border border-white/10 bg-black/20 px-4 py-2 font-mono text-lg font-bold tracking-[0.14em] text-white">
                 {app.code}
               </code>
+
+              <details className="my-5 w-full rounded-xl border border-white/8 bg-black/15 px-4 py-3 text-left">
+                <summary className="cursor-pointer text-[11.5px] font-semibold text-white/55">
+                  Vérifier le fichier · {app.size}
+                </summary>
+                <p className="mt-2 text-[10.5px] text-white/35">Empreinte SHA-256</p>
+                <code className="mt-1 block break-all font-mono text-[9.5px] leading-4 text-white/45">{app.sha256}</code>
+              </details>
 
               <a
                 href={app.href}
@@ -152,16 +171,22 @@ export function AppDownloads() {
             >
               <div className="mt-3 flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white/15 bg-gradient-to-br from-[#172554] via-[#111b35] to-[#070b14] p-5 shadow-[0_20px_45px_-22px_rgba(47,111,237,0.75)] transition duration-300 group-hover:scale-[1.03]">
                 <Image
-                  src="/assets/logo-ontv.png"
+                  src="/assets/logo-ontv.webp"
                   alt={`Logo ${app.name}`}
                   width={512}
                   height={512}
-                  unoptimized
                   className="h-auto w-full object-contain"
                 />
               </div>
 
               <h3 className="mt-6 text-lg font-semibold text-white">{app.name}</h3>
+              <details className="my-5 w-full rounded-xl border border-white/8 bg-black/15 px-4 py-3 text-left">
+                <summary className="cursor-pointer text-[11.5px] font-semibold text-white/55">
+                  Vérifier le fichier · {app.size}
+                </summary>
+                <p className="mt-2 text-[10.5px] text-white/35">Empreinte SHA-256</p>
+                <code className="mt-1 block break-all font-mono text-[9.5px] leading-4 text-white/45">{app.sha256}</code>
+              </details>
               <a
                 href={app.href}
                 download
@@ -195,7 +220,6 @@ export function AppDownloads() {
                   alt={`Logo ${app.name}`}
                   width={512}
                   height={512}
-                  unoptimized
                   className="h-full w-full object-contain"
                 />
               </div>
