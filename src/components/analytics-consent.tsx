@@ -111,30 +111,37 @@ export function AnalyticsConsent({ enabled }: { enabled: boolean }) {
 }
 
 export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
+  const pathname = usePathname();
+  const consent = useConsentChoice();
+
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || consent !== "granted") return;
 
     const onClick = (event: MouseEvent) => {
-      if (localStorage.getItem(STORAGE_KEY) !== "granted") return;
       const link = (event.target as Element | null)?.closest("a");
       if (!link) return;
 
       const href = link.getAttribute("href") ?? "";
       const analyticsEvent = link.getAttribute("data-analytics-event");
       const pagePath = window.location.pathname + window.location.search;
+      const linkText = link.textContent?.trim().slice(0, 80) ?? "";
+      const planId = link.getAttribute("data-plan-id") ?? undefined;
+      const planName = link.getAttribute("data-plan-name") ?? undefined;
+      const planPriceValue = link.getAttribute("data-plan-price");
+      const planPrice = planPriceValue ? Number(planPriceValue) : Number.NaN;
+      const hasPlanPrice = Number.isFinite(planPrice);
 
       if (analyticsEvent === "begin_checkout") {
-        const value = Number(link.getAttribute("data-plan-price"));
         window.gtag?.("event", "begin_checkout", {
           currency: "EUR",
-          value: Number.isFinite(value) ? value : undefined,
+          value: hasPlanPrice ? planPrice : undefined,
           method: "whatsapp",
           page_path: pagePath,
           items: [
             {
-              item_id: link.getAttribute("data-plan-id"),
-              item_name: link.getAttribute("data-plan-name"),
-              price: Number.isFinite(value) ? value : undefined,
+              item_id: planId,
+              item_name: planName,
+              price: hasPlanPrice ? planPrice : undefined,
               quantity: 1,
             },
           ],
@@ -142,23 +149,48 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
       }
 
       if (href.includes("wa.me")) {
-        const linkText = link.textContent?.trim().slice(0, 80) ?? "";
-        window.gtag?.("event", "generate_lead", {
-          method: "whatsapp",
-          link_text: linkText,
-          link_url: href,
-          page_path: pagePath,
-        });
-        if (/essai|tester|test/i.test(linkText)) {
+        const decodedHref = decodeURIComponent(href);
+        const isTrial = /essai|tester|test/i.test(`${linkText} ${decodedHref}`);
+        const isSupport = /support|aide|installer|installation/i.test(
+          `${linkText} ${decodedHref}`,
+        );
+
+        if (isSupport && analyticsEvent !== "begin_checkout") {
+          window.gtag?.("event", "contact_support", {
+            method: "whatsapp",
+            link_text: linkText,
+            page_path: pagePath,
+          });
+        } else {
+          window.gtag?.("event", "generate_lead", {
+            method: "whatsapp",
+            lead_type:
+              analyticsEvent === "begin_checkout"
+                ? "subscription"
+                : isTrial
+                  ? "free_trial"
+                  : "general_contact",
+            link_text: linkText,
+            page_path: pagePath,
+            plan_id: planId,
+            plan_name: planName,
+            currency: hasPlanPrice ? "EUR" : undefined,
+            value: hasPlanPrice ? planPrice : undefined,
+          });
+        }
+
+        if (isTrial) {
           window.gtag?.("event", "trial_request", {
             method: "whatsapp",
             page_path: pagePath,
           });
         }
       } else if (link.hasAttribute("download")) {
+        const appName = link.closest("article")?.querySelector("h3")?.textContent?.trim();
         window.gtag?.("event", "file_download", {
           file_name: href.split("/").pop(),
-          link_text: link.textContent?.trim().slice(0, 80),
+          app_name: appName,
+          link_text: linkText,
           link_url: href,
           page_path: pagePath,
         });
@@ -182,7 +214,50 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [enabled]);
+  }, [consent, enabled]);
+
+  useEffect(() => {
+    if (!enabled || consent !== "granted") return;
+
+    if (pathname.startsWith("/blog/")) {
+      window.gtag?.("event", "article_view", {
+        article_path: pathname,
+        page_title: document.title,
+      });
+    }
+
+    const pricing = document.getElementById("pricing");
+    if (!pricing) return;
+
+    let sent = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || sent) return;
+        sent = true;
+
+        const items = Array.from(
+          pricing.querySelectorAll<HTMLAnchorElement>('[data-analytics-event="begin_checkout"]'),
+        ).map((link) => ({
+          item_id: link.dataset.planId,
+          item_name: link.dataset.planName,
+          price: Number(link.dataset.planPrice),
+          quantity: 1,
+        }));
+
+        window.gtag?.("event", "view_item_list", {
+          item_list_id: "pricing",
+          item_list_name: "Atlas Pro TV plans",
+          currency: "EUR",
+          items,
+        });
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(pricing);
+    return () => observer.disconnect();
+  }, [consent, enabled, pathname]);
 
   return null;
 }
