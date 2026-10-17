@@ -29,9 +29,9 @@ export function Hero() {
           className="animate-fade-up mt-6 max-w-5xl text-[2.45rem] leading-[1.06] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
           style={{ animationDelay: "90ms" }}
         >
-          Abonnement ATLAS PRO ONTV{" "}
+          ATLAS PRO ONTV{" "}
           <br />
-          <span className="text-amber">pour tous vos écrans</span> en France
+          <span className="text-amber">N°1 en France</span>
         </h1>
 
         <p
