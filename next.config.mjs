@@ -7,6 +7,7 @@ const nextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [60, 70, 75],
     minimumCacheTTL: 604800,
   },
   async headers() {

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { TESTIMONIALS } from "@/lib/config";
 import { Reveal } from "./reveal";
 
-const REVIEW_REPEAT_COUNT = 3;
+const REVIEW_REPEAT_COUNT = 2;
 
 function ReviewGroup({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -28,6 +28,7 @@ function ReviewGroup({ hidden = false }: { hidden?: boolean }) {
                   src={testimonial.photo}
                   alt={isDuplicate ? "" : testimonial.photoAlt}
                   fill
+                  quality={60}
                   sizes="(max-width: 639px) 82vw, (max-width: 767px) 70vw, (max-width: 1279px) 50vw, 278px"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
@@ -86,7 +87,7 @@ export function Testimonials() {
             <div
               data-marquee-track
               className="seamless-marquee-track"
-              style={{ animationDuration: "126s" }}
+              style={{ animationDuration: "84s" }}
             >
               <ReviewGroup />
               <ReviewGroup hidden />

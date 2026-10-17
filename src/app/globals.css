@@ -71,11 +71,22 @@
 }
 
 @keyframes badge-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0.45); }
-  50% { box-shadow: 0 0 0 7px rgba(47, 111, 237, 0); }
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0; transform: scale(1.16); }
 }
 
 .animate-badge-pulse {
+  isolation: isolate;
+}
+
+.animate-badge-pulse::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 7px rgba(47, 111, 237, 0.45);
+  content: "";
+  pointer-events: none;
   animation: badge-pulse 2.6s ease-in-out infinite;
 }
 
@@ -145,6 +156,11 @@ html {
 
 section[id] {
   scroll-margin-top: 5rem;
+}
+
+main > section:not(#home):not(#pricing) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 ::selection {

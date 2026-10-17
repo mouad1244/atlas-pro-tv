@@ -8,7 +8,7 @@ const CHANNELS = [
   { name: "Ligue 1", src: "/assets/channels/ligue-1.avif" },
 ];
 
-const CHANNEL_REPEAT_COUNT = 5;
+const CHANNEL_REPEAT_COUNT = 4;
 
 function LogoGroup({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -57,7 +57,7 @@ export function ChannelStrip() {
         <div
           data-marquee-track
           className="seamless-marquee-track"
-          style={{ animationDuration: "130s" }}
+          style={{ animationDuration: "104s" }}
         >
           <LogoGroup />
           <LogoGroup hidden />

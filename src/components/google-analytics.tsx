@@ -1,11 +1,32 @@
+"use client";
+
 import Script from "next/script";
+import { useEffect, useState } from "react";
 
 const GA_ID_PATTERN = /^G-[A-Z0-9]+$/;
 
 export function GoogleAnalytics({ measurementId }: { measurementId?: string }) {
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const syncConsent = () => {
+      setAllowed(localStorage.getItem("atlas_analytics_consent") === "granted");
+    };
+
+    syncConsent();
+    window.addEventListener("storage", syncConsent);
+    window.addEventListener("atlas-consent-change", syncConsent);
+    return () => {
+      window.removeEventListener("storage", syncConsent);
+      window.removeEventListener("atlas-consent-change", syncConsent);
+    };
+  }, []);
+
   if (!measurementId || !GA_ID_PATTERN.test(measurementId)) {
     return null;
   }
+
+  if (!allowed) return null;
 
   const configScript =
     "window.dataLayer = window.dataLayer || [];" +
@@ -28,7 +49,7 @@ export function GoogleAnalytics({ measurementId }: { measurementId?: string }) {
       </Script>
       <Script
         src={"https://www.googletagmanager.com/gtag/js?id=" + measurementId}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Script id="google-analytics-config" strategy="afterInteractive">
         {configScript}

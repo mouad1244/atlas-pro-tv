@@ -39,7 +39,6 @@ export function SiteHeader() {
             height={200}
             loading="eager"
             fetchPriority="high"
-            unoptimized
             sizes="(max-width: 767px) 162px, 198px"
             className="h-9 w-auto object-contain md:h-11"
           />

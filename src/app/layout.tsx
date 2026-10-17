@@ -7,6 +7,7 @@ import {
   AnalyticsPageViews,
 } from "@/components/analytics-consent";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { RevealManager } from "@/components/reveal-manager";
 import { SITE } from "@/lib/config";
 import "./globals.css";
 
@@ -83,6 +84,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className="h-full antialiased"
       data-reset-initial-scroll="true"
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/hero-bg-mobile.webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/hero-bg.webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-ink text-white selection:bg-primary">
         <Script id="reset-initial-scroll" strategy="beforeInteractive">
           {`if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -96,6 +113,7 @@ if (location.hash && atlasSameOriginReferrer) {
 }`}
         </Script>
         <InitialScrollReset />
+        <RevealManager />
         {children}
         <AnalyticsEvents enabled={analyticsEnabled} />
         <AnalyticsPageViews enabled={analyticsEnabled} />

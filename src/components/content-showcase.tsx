@@ -10,7 +10,7 @@ const PLATFORMS = [
   { name: "Apple TV", src: "/assets/platforms/apple-tv.avif" },
 ];
 
-const PLATFORM_REPEAT_COUNT = 3;
+const PLATFORM_REPEAT_COUNT = 2;
 
 function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -35,6 +35,7 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
                 src={platform.src}
                 alt={isDuplicate ? "" : platform.name}
                 fill
+                quality={60}
                 sizes="(max-width: 640px) 168px, (max-width: 1024px) 192px, 200px"
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
@@ -86,7 +87,7 @@ export function ContentShowcase() {
             <div
               data-marquee-track
               className="seamless-marquee-track"
-              style={{ animationDuration: "108s" }}
+              style={{ animationDuration: "72s" }}
             >
               <PlatformGroup />
               <PlatformGroup hidden />
