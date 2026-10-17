@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
@@ -41,6 +42,9 @@ function useConsentChoice() {
 function saveConsentChoice(choice: ConsentChoice) {
   localStorage.setItem(STORAGE_KEY, choice);
   updateGoogleConsent(choice);
+  if (choice === "granted") {
+    sendPageView();
+  }
   window.dispatchEvent(new Event("atlas-consent-change"));
 }
 
@@ -50,6 +54,14 @@ function updateGoogleConsent(choice: ConsentChoice) {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
+  });
+}
+
+function sendPageView() {
+  window.gtag?.("event", "page_view", {
+    page_title: document.title,
+    page_location: window.location.href,
+    page_path: window.location.pathname + window.location.search,
   });
 }
 
@@ -109,6 +121,7 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
 
       const href = link.getAttribute("href") ?? "";
       const analyticsEvent = link.getAttribute("data-analytics-event");
+      const pagePath = window.location.pathname + window.location.search;
 
       if (analyticsEvent === "begin_checkout") {
         const value = Number(link.getAttribute("data-plan-price"));
@@ -116,6 +129,7 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
           currency: "EUR",
           value: Number.isFinite(value) ? value : undefined,
           method: "whatsapp",
+          page_path: pagePath,
           items: [
             {
               item_id: link.getAttribute("data-plan-id"),
@@ -132,18 +146,26 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
         window.gtag?.("event", "generate_lead", {
           method: "whatsapp",
           link_text: linkText,
+          link_url: href,
+          page_path: pagePath,
         });
         if (/essai|tester|test/i.test(linkText)) {
-          window.gtag?.("event", "trial_request", { method: "whatsapp" });
+          window.gtag?.("event", "trial_request", {
+            method: "whatsapp",
+            page_path: pagePath,
+          });
         }
       } else if (link.hasAttribute("download")) {
         window.gtag?.("event", "file_download", {
           file_name: href.split("/").pop(),
           link_text: link.textContent?.trim().slice(0, 80),
+          link_url: href,
+          page_path: pagePath,
         });
       } else if (href.endsWith("#pricing") || href === "/prix-atlas-pro-ontv") {
         window.gtag?.("event", "view_pricing", {
           link_text: link.textContent?.trim().slice(0, 80),
+          page_path: pagePath,
         });
       } else if (href.startsWith("/blog/")) {
         window.gtag?.("event", "select_content", {
@@ -161,6 +183,26 @@ export function AnalyticsEvents({ enabled }: { enabled: boolean }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, [enabled]);
+
+  return null;
+}
+
+export function AnalyticsPageViews({ enabled }: { enabled: boolean }) {
+  const pathname = usePathname();
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+
+    if (localStorage.getItem(STORAGE_KEY) === "granted") {
+      sendPageView();
+    }
+  }, [enabled, pathname]);
 
   return null;
 }

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { InitialScrollReset } from "@/components/initial-scroll-reset";
-import { AnalyticsConsent, AnalyticsEvents } from "@/components/analytics-consent";
+import {
+  AnalyticsConsent,
+  AnalyticsEvents,
+  AnalyticsPageViews,
+} from "@/components/analytics-consent";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { SITE } from "@/lib/config";
 import "./globals.css";
@@ -94,6 +98,7 @@ if (location.hash && atlasSameOriginReferrer) {
         <InitialScrollReset />
         {children}
         <AnalyticsEvents enabled={analyticsEnabled} />
+        <AnalyticsPageViews enabled={analyticsEnabled} />
         <AnalyticsConsent enabled={analyticsEnabled} />
         <GoogleAnalytics measurementId={measurementId} />
       </body>
