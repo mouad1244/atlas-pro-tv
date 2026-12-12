@@ -9,6 +9,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.atlaspro-tv.online"),
   title: "Atlas Pro TV — Abonnement IPTV Premium en France | +18 000 chaînes & VOD 4K",
   description:
     "Abonnement IPTV officiel en France : plus de 18 000 chaînes en direct et 40 000 films & séries en HD/4K. Activation instantanée, support francophone 7j/7, sans engagement.",
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     type: "website",
   },
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
