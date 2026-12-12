@@ -30,7 +30,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-page flex h-18 items-center justify-between py-3.5">
-        <a href="#home" className="flex items-center gap-2.5 shrink-0">
+        <a href="/" className="flex items-center gap-2.5 shrink-0">
           <Image
             src="/assets/logo.png"
             alt={SITE.name}
@@ -60,7 +60,7 @@ export function SiteHeader() {
             Essai gratuit
           </a>
           <a
-            href="#pricing"
+            href="/prix-atlas-pro"
             className="rounded-full bg-white px-5 py-2.5 text-[14.5px] font-semibold text-ink transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             Voir les tarifs
@@ -91,7 +91,7 @@ export function SiteHeader() {
               </a>
             ))}
             <a
-              href="#pricing"
+              href="/prix-atlas-pro"
               onClick={() => setOpen(false)}
               className="mt-3 rounded-full bg-white px-5 py-3 text-center text-[15px] font-semibold text-ink"
             >

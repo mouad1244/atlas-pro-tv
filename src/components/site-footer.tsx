@@ -24,6 +24,17 @@ export function SiteFooter() {
           </div>
 
           <div>
+            <h3 className="text-[13.5px] font-semibold text-white">Guides Atlas Pro</h3>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              <li><a href="/atlas-pro-ontv" className="text-[14px] text-white/50 transition-colors hover:text-white">Atlas Pro sur ONTV</a></li>
+              <li><a href="/prix-atlas-pro" className="text-[14px] text-white/50 transition-colors hover:text-white">Prix Atlas Pro</a></li>
+              <li><a href="/telecharger-atlas-pro" className="text-[14px] text-white/50 transition-colors hover:text-white">Télécharger Atlas Pro</a></li>
+              <li><a href="/installer-atlas-pro-smart-tv" className="text-[14px] text-white/50 transition-colors hover:text-white">Installer sur Smart TV</a></li>
+              <li><a href="/aide/coupures-buffering-iptv" className="text-[14px] text-white/50 transition-colors hover:text-white">Coupures et buffering</a></li>
+            </ul>
+          </div>
+
+          <div>
             <h3 className="text-[13.5px] font-semibold text-white">Liens rapides</h3>
             <ul className="mt-4 flex flex-col gap-2.5">
               {NAV_LINKS.map((link) => (
