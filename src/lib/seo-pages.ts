@@ -37,9 +37,11 @@ export const SEO_PAGES: SeoPage[] = [
       "Choisissez une formule en fonction du nombre d’écrans utilisés simultanément, de la durée souhaitée et des appareils présents dans votre foyer. Les tarifs sont affichés clairement avant la commande et notre support francophone peut vérifier votre configuration.",
     keywords: [
       "abonnement Atlas Pro ONTV",
-      "Atlas Pro France",
+      "Atlas Pro ONTV France",
       "abonnement IPTV France",
       "Atlas Pro multi écran",
+      "Atlas Pro ONTV 1 écran",
+      "Atlas Pro ONTV 2 écrans",
     ],
     highlights: [
       "Formules pour 1, 2 ou 3 écrans",
@@ -103,7 +105,7 @@ export const SEO_PAGES: SeoPage[] = [
       "Consultez les prix Atlas Pro ONTV, comparez la durée, le nombre d’écrans et les services inclus avant de choisir votre formule.",
     intro:
       "Le bon tarif dépend surtout du nombre d’écrans utilisés simultanément. Cette page explique les différences entre les formules sans frais cachés ni renouvellement présenté comme automatique.",
-    keywords: ["prix Atlas Pro ONTV", "tarif Atlas Pro", "Atlas Pro 12 mois", "Atlas Pro 2 écrans"],
+    keywords: ["prix Atlas Pro ONTV", "tarif Atlas Pro ONTV", "Atlas Pro ONTV 12 mois", "Atlas Pro ONTV 2 écrans"],
     highlights: ["Prix total affiché", "Paiement unique", "Support inclus"],
     sections: [
       {
@@ -155,13 +157,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "essai-gratuit-atlas-pro-24h",
     eyebrow: "Tester avant de choisir",
-    title: "Essai Atlas Pro 24h : vérifier votre appareil et votre connexion",
-    seoTitle: "Essai Atlas Pro 24h : tester avant l’abonnement",
+    title: "Essai Atlas Pro ONTV 24h : vérifier votre appareil et votre connexion",
+    seoTitle: "Essai Atlas Pro ONTV 24h : tester avant l’abonnement",
     description:
       "Demandez un essai Atlas Pro 24h pour vérifier la compatibilité de votre appareil, la stabilité de votre connexion et la simplicité d’installation.",
     intro:
       "Un essai est utile pour valider l’installation dans vos conditions réelles. Testez aux heures où vous regardez habituellement et sur l’appareil que vous utiliserez après l’achat.",
-    keywords: ["essai Atlas Pro 24h", "test Atlas Pro", "Atlas Pro gratuit", "tester IPTV Smart TV"],
+    keywords: ["essai Atlas Pro ONTV 24h", "test Atlas Pro ONTV", "Atlas Pro ONTV gratuit", "tester IPTV Smart TV"],
     highlights: ["Test sur votre appareil", "Assistance de configuration", "Aucun engagement annoncé"],
     sections: [
       {
@@ -213,13 +215,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "telecharger-atlas-pro",
     eyebrow: "Téléchargements vérifiés",
-    title: "Télécharger Atlas Pro sur Android, TV, Windows, Mac et Linux",
-    seoTitle: "Télécharger Atlas Pro : APK Android, Windows, Mac et Linux",
+    title: "Télécharger Atlas Pro ONTV sur Android, TV, Windows, Mac et Linux",
+    seoTitle: "Télécharger Atlas Pro ONTV : APK Android, Windows, Mac et Linux",
     description:
       "Téléchargez l’application Atlas Pro adaptée à Android, Android TV, Windows, macOS ou Linux et retrouvez les codes Downloader.",
     intro:
       "Choisissez le fichier qui correspond exactement à votre système. Les téléviseurs Samsung et LG utilisent généralement une application de leur store, tandis qu’Android accepte les fichiers APK.",
-    keywords: ["télécharger Atlas Pro", "Atlas Pro APK", "Atlas Pro Windows", "Atlas Pro Mac"],
+    keywords: ["télécharger Atlas Pro ONTV", "Atlas Pro ONTV APK", "Atlas Pro ONTV Windows", "Atlas Pro ONTV Mac"],
     highlights: ["Liens directs", "Codes Downloader", "Versions par système"],
     sections: [
       {
@@ -271,13 +273,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "installation-smart-tv-samsung-lg",
     eyebrow: "Guide Smart TV",
-    title: "Installer Atlas Pro sur Smart TV Samsung et LG",
-    seoTitle: "Installer Atlas Pro sur Samsung TV et LG : guide 2026",
+    title: "Installer Atlas Pro ONTV sur Smart TV Samsung et LG",
+    seoTitle: "Installer Atlas Pro ONTV sur Samsung TV et LG : guide 2026",
     description:
       "Guide d’installation Atlas Pro sur Smart TV Samsung Tizen et LG webOS avec choix de l’application, activation et dépannage.",
     intro:
       "Samsung Tizen et LG webOS n’installent pas les fichiers APK Android. L’installation passe par une application compatible disponible dans le store du téléviseur.",
-    keywords: ["Atlas Pro Samsung TV", "Atlas Pro LG", "IPTV Tizen", "IPTV webOS"],
+    keywords: ["Atlas Pro ONTV Samsung TV", "Atlas Pro ONTV LG", "Atlas Pro Samsung TV", "Atlas Pro LG"],
     highlights: ["Samsung Tizen", "LG webOS", "Activation accompagnée"],
     sections: [
       {
@@ -325,13 +327,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "installation-android-tv-fire-stick",
     eyebrow: "Guide Android & Fire TV",
-    title: "Installer Atlas Pro sur Android TV, TV Box et Fire TV",
-    seoTitle: "Installer Atlas Pro sur Android TV et Fire Stick",
+    title: "Installer Atlas Pro ONTV sur Android TV, TV Box et Fire TV",
+    seoTitle: "Installer Atlas Pro ONTV sur Android TV et Fire Stick",
     description:
       "Installez Atlas Pro sur Android TV, Google TV, TV Box ou Fire TV avec l’application adaptée et les codes Downloader.",
     intro:
       "Les appareils Android permettent l’installation d’une application APK. Utilisez uniquement le lien ou le code Downloader publié sur notre page de téléchargement.",
-    keywords: ["Atlas Pro Android TV", "Atlas Pro Fire Stick", "Atlas Pro TV Box", "code Downloader Atlas Pro"],
+    keywords: ["Atlas Pro ONTV Android TV", "Atlas Pro ONTV Fire Stick", "Atlas Pro ONTV TV Box", "code Downloader Atlas Pro ONTV"],
     highlights: ["Android TV", "Fire TV", "Codes Downloader"],
     sections: [
       {
@@ -383,13 +385,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "installation-iphone-ipad",
     eyebrow: "Guide iOS",
-    title: "Utiliser Atlas Pro sur iPhone et iPad",
-    seoTitle: "Atlas Pro sur iPhone et iPad : installation et configuration",
+    title: "Utiliser Atlas Pro ONTV sur iPhone et iPad",
+    seoTitle: "Atlas Pro ONTV sur iPhone et iPad : installation et configuration",
     description:
       "Choisissez un lecteur compatible pour utiliser Atlas Pro sur iPhone ou iPad, puis configurez votre accès en quelques étapes.",
     intro:
       "iPhone et iPad utilisent les applications disponibles dans l’App Store. Les fichiers APK Android ne sont pas compatibles avec iOS ou iPadOS.",
-    keywords: ["Atlas Pro iPhone", "Atlas Pro iPad", "IPTV iOS", "application Atlas Pro iOS"],
+    keywords: ["Atlas Pro ONTV iPhone", "Atlas Pro ONTV iPad", "Atlas Pro ONTV Apple TV", "application Atlas Pro iOS"],
     highlights: ["iPhone", "iPad", "Configuration guidée"],
     sections: [
       {
@@ -436,13 +438,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "atlas-pro-windows-mac",
     eyebrow: "Guide ordinateur",
-    title: "Atlas Pro sur Windows, Mac et Linux",
-    seoTitle: "Atlas Pro Windows et Mac : téléchargement et installation",
+    title: "Atlas Pro ONTV sur Windows, Mac et Linux",
+    seoTitle: "Atlas Pro ONTV Windows et Mac : téléchargement et installation",
     description:
       "Téléchargez et installez Atlas Pro sur Windows, macOS ou Linux avec le bon format de fichier et les conseils de sécurité utiles.",
     intro:
       "Une version dédiée est proposée pour chaque système. Téléchargez EXE pour Windows, DMG pour macOS et DEB pour une distribution Linux compatible.",
-    keywords: ["Atlas Pro Windows", "Atlas Pro Mac", "Atlas Pro Linux", "application Atlas Pro PC"],
+    keywords: ["Atlas Pro ONTV Windows", "Atlas Pro ONTV Mac", "Atlas Pro ONTV Linux", "application Atlas Pro PC"],
     highlights: ["Windows EXE", "macOS DMG", "Linux DEB"],
     sections: [
       {
@@ -490,13 +492,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "atlas-pro-9x-vs-v4-vs-ibo",
     eyebrow: "Comparatif applications",
-    title: "Atlas Pro 9X, V4 ou IBO : quelle application choisir ?",
-    seoTitle: "Atlas Pro 9X vs V4 vs IBO : comparatif des applications",
+    title: "Atlas Pro ONTV 9X, V4 ou IBO : quelle application choisir ?",
+    seoTitle: "Atlas Pro ONTV 9X vs V4 vs IBO : comparatif des applications",
     description:
       "Comparez Atlas Pro 9X, V4 et IBO selon votre appareil, votre méthode d’installation et vos préférences d’interface.",
     intro:
       "Les trois versions donnent accès à une expérience similaire, mais leur compatibilité et leur interface peuvent varier selon l’appareil. Commencez par la version recommandée, puis changez uniquement si nécessaire.",
-    keywords: ["Atlas Pro 9X", "Atlas Pro V4", "Atlas Pro IBO", "meilleure application Atlas Pro"],
+    keywords: ["Atlas Pro ONTV 9X", "Atlas Pro ONTV V4", "Atlas Pro IBO", "meilleure application Atlas Pro ONTV"],
     highlights: ["Comparatif clair", "Codes Downloader", "Choix selon l’appareil"],
     sections: [
       {
@@ -548,13 +550,13 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "probleme-atlas-pro-solution",
     eyebrow: "Assistance technique",
-    title: "Atlas Pro ne fonctionne pas : diagnostic et solutions",
-    seoTitle: "Atlas Pro ne fonctionne pas : solutions aux problèmes courants",
+    title: "Atlas Pro ONTV ne fonctionne pas : diagnostic et solutions",
+    seoTitle: "Atlas Pro ONTV ne fonctionne pas : solutions aux problèmes courants",
     description:
       "Résolvez les problèmes Atlas Pro courants : application bloquée, buffering, identifiants refusés, écran noir ou connexion instable.",
     intro:
       "Procédez dans l’ordre : vérifier Internet, redémarrer l’appareil, tester un autre contenu puis contrôler l’application. Cette méthode permet d’identifier rapidement l’origine du problème.",
-    keywords: ["Atlas Pro ne fonctionne pas", "problème Atlas Pro", "buffering Atlas Pro", "Atlas Pro écran noir"],
+    keywords: ["Atlas Pro ONTV ne fonctionne pas", "problème Atlas Pro ONTV", "buffering Atlas Pro ONTV", "Atlas Pro ONTV écran noir"],
     highlights: ["Diagnostic pas à pas", "Solutions rapides", "Support francophone"],
     sections: [
       {

@@ -28,16 +28,6 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   category: "Télévision et divertissement",
-  keywords: [
-    "IPTV France",
-    "abonnement IPTV",
-    "Atlas Pro TV",
-    "Atlas Pro ONTV",
-    "application Atlas Pro",
-    "IPTV Smart TV",
-    "streaming 4K",
-    "chaînes TV en direct",
-  ],
   alternates: {
     canonical: "/",
     types: {

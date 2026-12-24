@@ -48,7 +48,6 @@ export async function generateMetadata({ params }: SeoPageProps): Promise<Metada
   return {
     title: page.seoTitle,
     description: page.description,
-    keywords: page.keywords,
     alternates: { canonical: "/" + page.slug },
     openGraph: {
       title: page.seoTitle,
