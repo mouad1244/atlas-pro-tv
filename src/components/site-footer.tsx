@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { NAV_LINKS, SITE, waLink } from "@/lib/config";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export function SiteFooter() {
   return (
@@ -63,6 +64,19 @@ export function SiteFooter() {
                 className="h-5 w-auto"
               />
             </div>
+          </div>
+
+          <div>
+            <h3 className="text-[13.5px] font-semibold text-white">Guides IPTV</h3>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {SEO_PAGES.slice(0, 5).map((page) => (
+                <li key={page.slug}>
+                  <a href={`/${page.slug}`} className="text-[14px] text-white/50 transition-colors hover:text-white">
+                    {page.eyebrow}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
