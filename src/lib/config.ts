@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Atlas Pro TV",
   tagline: "IPTV Premium France",
-  domain: "www.atlaspro-tv.online",
+  url: "https://www.atlaspro-tv.online",
   // TODO: remplacez par votre vrai numéro WhatsApp (format international, sans "+" ni espaces)
   whatsappNumber: "212645703926",
 };

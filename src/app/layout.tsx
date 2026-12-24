@@ -1,38 +1,42 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.atlaspro-tv.online"),
-  title: "Atlas Pro TV — Abonnement IPTV Premium en France | +18 000 chaînes & VOD 4K",
+  title: {
+    default: "Atlas Pro TV — Abonnement IPTV Premium en France",
+    template: "%s | Atlas Pro TV",
+  },
   description:
-    "Abonnement IPTV officiel en France : plus de 18 000 chaînes en direct et 40 000 films & séries en HD/4K. Activation instantanée, support francophone 7j/7, sans engagement.",
-  keywords: [
-    "IPTV France",
-    "abonnement IPTV",
-    "Atlas Pro TV",
-    "streaming 4K",
-    "chaînes TV en direct",
-  ],
+    "Abonnement Atlas Pro ONTV en France : formules pour 1, 2 ou 3 écrans, installation accompagnée, applications compatibles et support francophone 7j/7.",
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "Télévision et divertissement",
   openGraph: {
     title: "Atlas Pro TV — Abonnement IPTV Premium en France",
     description:
-      "+18 000 chaînes en direct et 40 000 films & séries en HD/4K. Activation instantanée, support francophone 7j/7.",
+      "Formules pour 1, 2 ou 3 écrans, installation accompagnée et support francophone 7j/7.",
+    url: "/",
+    siteName: SITE.name,
     locale: "fr_FR",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Atlas Pro TV — Abonnement IPTV Premium en France",
+    description: "Formules pour 1, 2 ou 3 écrans, installation accompagnée et support francophone 7j/7.",
+    images: ["/logo.svg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="fr" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-ink text-white selection:bg-primary">
         {children}
       </body>
