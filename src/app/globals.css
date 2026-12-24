@@ -3,6 +3,7 @@
 :root {
   --background: #05070d;
   --foreground: #eef1f8;
+  --font-jakarta: "Arial", "Helvetica Neue", sans-serif;
 
   /* Brand — midnight navy base with electric blue + subtle violet/cyan accents */
   --color-ink: #05070d;
