@@ -29,6 +29,11 @@ export function Features() {
               réactif : tout ce qu&apos;il faut pour ne plus jamais rater vos
               programmes préférés.
             </p>
+            <p className="mt-4 max-w-md text-[14px] leading-relaxed text-white/45">
+              Notre abonnement IPTV en France fonctionne sur Smart TV,
+              Android TV, Fire Stick, mobile, PC et Mac, avec replay et guide
+              TV (EPG) selon la formule choisie.
+            </p>
           </Reveal>
 
           <Reveal className="grid gap-5 sm:grid-cols-2" delay={100}>

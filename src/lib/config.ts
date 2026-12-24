@@ -124,20 +124,20 @@ export const FEATURES = [
 
 export const DEVICES = [
   {
-    title: "Smart TV & Android TV",
-    desc: "Samsung, LG, Android TV, Fire TV et box Android compatibles.",
+    title: "Smart TV, Samsung & LG",
+    desc: "IPTV compatible Samsung Tizen, LG webOS, Android TV, Google TV et Fire TV.",
   },
   {
-    title: "Mobile & tablette",
-    desc: "Application dédiée pour Android et iOS, installation en 2 minutes.",
+    title: "Android, iPhone & iPad",
+    desc: "Accédez à votre IPTV sur Android, iOS, iPhone et iPad avec une installation guidée.",
   },
   {
-    title: "PC & Mac",
-    desc: "Regardez sur grand écran via notre lecteur compatible Windows et macOS.",
+    title: "Windows & Mac",
+    desc: "Regardez votre abonnement IPTV sur PC Windows, macOS et ordinateur portable.",
   },
   {
-    title: "Box & récepteurs",
-    desc: "Compatible MAG, Formuler et la majorité des box IPTV du marché.",
+    title: "Box Android, MAG & Formuler",
+    desc: "Installation accompagnée sur box Android, MAG, Formuler et appareils IPTV compatibles.",
   },
 ];
 
